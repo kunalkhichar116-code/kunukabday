@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>kunukabday</title>
+    <style>
+        body { background: #caf0f8; color: #003049; font-family: sans-serif; text-align: center; }
+        .photo { width: 80%; border: 10px solid white; border-radius: 10px; margin: 20px 0; }
+        .card { background: white; padding: 20px; margin: 10px; border-radius: 10px; box-shadow: 5px 5px 15px rgba(0,0,0,0.1); }
+        .wish-box { background: #0077b6; color: white; padding: 20px; border-radius: 20px; margin: 20px; }
+        textarea { width: 90%; height: 100px; border-radius: 10px; padding: 10px; }
+        button { background: #ffd166; padding: 10px 20px; border-radius: 50px; border: none; font-weight: bold; }
+        #vault { display: none; }
+    </style>
+</head>
+<body>
+    <h1>KUNUKABDAY</h1>
+    <img src="1000297785.jpg" class="photo">
+    
+    <div class="wish-box">
+        <h2>Leave a Wish</h2>
+        <textarea id="msg" placeholder="Write here..."></textarea><br><br>
+        <button onclick="save()">Send Wish</button>
+    </div>
+
+    <img src="1000307511.jpg" class="photo">
+
+    <div style="background: #003049; color: white; padding: 20px;">
+        <h3>Kunuka's Private Vault</h3>
+        <input type="password" id="pass" placeholder="Password">
+        <button onclick="openVault()">Unlock</button>
+    </div>
+
+    <div id="vault">
+        <h2>Your Cards</h2>
+        <div id="cardArea"></div>
+    </div>
+
+    <img src="1000319422.heic" class="photo">
+
+    <script>
+        function save() {
+            let wishes = JSON.parse(localStorage.getItem('bday') || "[]");
+            wishes.push(document.getElementById('msg').value);
+            localStorage.setItem('bday', JSON.stringify(wishes));
+            alert("Wish Sent!");
+            document.getElementById('msg').value = "";
+        }
+        function openVault() {
+            if(document.getElementById('pass').value === "birthday2026") {
+                document.getElementById('vault').style.display = "block";
+                let wishes = JSON.parse(localStorage.getItem('bday') || "[]");
+                document.getElementById('cardArea').innerHTML = wishes.map(w => `<div class="card">${w}</div>`).join('');
+            } else { alert("Wrong Code!"); }
+        }
+    </script>
+</body>
+</html>
